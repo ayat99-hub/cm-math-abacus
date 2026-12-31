@@ -1077,6 +1077,47 @@ if (nextReadBtn) {
   });
 })();
 </script>
+  <div id="cm-lock-screen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0f295a;color:#fff;font-family:sans-serif;padding:20px;">
+  <div style="background:#163878;padding:24px;border-radius:16px;width:100%;max-width:340px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);">
+    <h3 style="margin:0 0 8px;">CM Math — قفل الأداة</h3>
+    <p style="margin:0 0 16px;font-size:14px;opacity:.9;">أدخلي كود الدخول لفتح المعداد</p>
+    <input id="cm-pass-input" type="password" placeholder="الكود السري" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:none;margin-bottom:12px;font-size:16px;text-align:center;">
+    <button id="cm-pass-btn" type="button" style="width:100%;padding:12px;border-radius:10px;border:none;background:#f5c518;color:#111;font-weight:bold;font-size:15px;cursor:pointer;">فتح</button>
+    <div id="cm-pass-err" style="color:#ffb4b4;font-size:13px;margin-top:10px;min-height:18px;"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const PASSCODE = "1991";
+  const KEY = "cm_math_unlocked_v2";
+  const screen = document.getElementById("cm-lock-screen");
+  const input = document.getElementById("cm-pass-input");
+  const btn = document.getElementById("cm-pass-btn");
+  const err = document.getElementById("cm-pass-err");
+
+  if (sessionStorage.getItem(KEY) === "1") {
+    screen.style.display = "none";
+    return;
+  }
+
+  function unlock() {
+    if (String(input.value).trim() === PASSCODE) {
+      sessionStorage.setItem(KEY, "1");
+      screen.style.display = "none";
+    } else {
+      err.textContent = "الكود غير صحيح، حاولي مرة أخرى.";
+      input.value = "";
+      input.focus();
+    }
+  }
+
+  btn.addEventListener("click", unlock);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") unlock();
+  });
+})();
+</script>
 </body>
   <footer id="cmFooter" style="margin-top:24px; padding:14px; border-top:1px solid #cbd5e1; text-align:center; font-size:13px; color:#334155; position:relative; z-index:2;">
   <div><strong>Creative Mind Math (CM Math)</strong> — الحساب الذهني الإبداعي | أ/ آية يوسف</div>
